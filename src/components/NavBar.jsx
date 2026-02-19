@@ -1,0 +1,45 @@
+import { NavLink } from "react-router-dom"
+import { Badge } from "@mui/material"
+import { ShoppingCart } from "@mui/icons-material"
+import { useContext } from "react"
+import { CarritoContext } from "../context/CarritoContext"
+
+
+
+export const NavBar = () => {
+    const { listaCompras } = useContext(CarritoContext)
+    return (
+        <nav className="navbar navbar-expand-lg bg-body-tertiary">
+            <div className="container-fluid">
+
+                <NavLink to='/' className="navbar-brand">Carrito</NavLink>
+
+                <button
+                    className="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation"
+                >
+                    <span className="navbar-toggler-icon"></span>
+                </button>
+
+                <div className="collapse navbar-collapse" id="navbarNav">
+                    <ul className="navbar-nav">
+                        <li className="nav-item">
+                            <NavLink to='/' className="nav-link active" aria-current="page">compras</NavLink>
+                        </li>
+                    </ul>
+
+                    <NavLink to='/carrito'>
+                        <Badge badgeContent={listaCompras.length} color="secondary">
+                            <ShoppingCart color="action" />
+                        </Badge>
+                    </NavLink>
+                </div>
+            </div>
+        </nav>
+    )
+}
